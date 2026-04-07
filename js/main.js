@@ -1,0 +1,5 @@
+// loadPage()
+// loadTool()
+// solveAlgebra()
+// solvePercentage()
+// initNav()

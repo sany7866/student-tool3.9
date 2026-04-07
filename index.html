@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Helper Tool</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { font-family: Arial, sans-serif; }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #f1f1f1;
+    }
+
+    .nav-left a {
+      margin-right: 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .login { background: green; color: white; }
+    .signup { background: blue; color: white; }
+
+    .support { position: relative; }
+
+    .support-menu {
+      display: none;
+      position: absolute;
+      top: 30px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      border-radius: 5px;
+    }
+
+    .support:hover .support-menu { display: block; }
+
+    .support-menu a {
+      display: block;
+      padding: 8px 12px;
+      text-decoration: none;
+      color: black;
+    }
+
+    .main { display: flex; }
+
+    .sidebar {
+      width: 220px;
+      background: #eee;
+      padding: 15px;
+    }
+
+    .sidebar button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sidebar button.locked {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: #222;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+  <div>
+    <h2>Student Helper Tool</h2>
+    <div class="nav-left">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <div class="nav-right">
+
+    <div class="support">
+      <button class="btn">Support</button>
+      <div class="support-menu">
+        <a href="#">Help</a>
+        <a href="#">Payment Issue</a>
+      </div>
+    </div>
+
+    <div id="auth-area"></div>
+
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <h4>Free Tool</h4>
+    <button onclick="openTool('percentage')">Percentage</button>
+
+    <h4>Basic Math</h4>
+    <button data-tool="algebra" onclick="openTool('algebra')">Algebra</button>
+    <button data-tool="arithmetic" onclick="openTool('arithmetic')">Arithmetic</button>
+    <button data-tool="geometry" onclick="openTool('geometry')">Geometry</button>
+
+    <h4>Advanced</h4>
+    <button data-tool="algebra-advanced" onclick="openTool('algebra-advanced')">Algebra Advanced</button> <!-- ✅ Added -->
+    <button data-tool="trigonometry" onclick="openTool('trigonometry')">Trigonometry</button>
+    <button data-tool="calculus" onclick="openTool('calculus')">Calculus</button>
+    <button data-tool="statistics" onclick="openTool('statistics')">Statistics</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h2>Welcome to Student Helper Tool</h2>
+    <p>Learn, Solve, Practice – All in One Place</p>
+
+    <div id="tool-area"></div>
+
+    <p id="limitMsg" style="color:red;"></p>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© 2026 Student Helper Tool</p>
+  <p>Disclaimer | Terms | Privacy</p>
+</div>
+
+<!-- JS FILES -->
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+
+<!-- BASIC TOOLS -->
+<script src="js/percentage.js"></script> <!-- ✅ ADDED -->
+<script src="js/algebra.js"></script>
+<script src="js/arithmetic.js"></script>
+<script src="js/geometry.js"></script>
+
+<!-- ADVANCED TOOLS -->
+<script src="js/algebra-advanced.js"></script>
+<script src="js/trigonometry.js"></script>
+<script src="js/calculus.js"></script>
+<script src="js/statistics.js"></script>
+
+<!-- ✅ MAIN SCRIPT -->
+<script>
+// =====================
+// OPEN TOOL (FINAL)
+// =====================
+function openTool(toolName) {
+  if (!canUseTool(toolName)) return;
+
+  const area = document.getElementById("tool-area");
+
+  switch (toolName) {
+
+    // ✅ BASIC TOOLS
+    case "percentage":
+      loadPercentageTool(); // ✅ ADDED
+      break;
+
+    case "algebra":
+      loadAlgebraTool();
+      break;
+
+    case "arithmetic":
+      loadArithmeticTool();
+      break;
+
+    case "geometry":
+      loadGeometryTool();
+      break;
+
+    // ✅ ADVANCED TOOLS
+    case "algebra-advanced":
+      loadAlgebraAdvancedTool();
+      break;
+
+    case "factorization":
+      loadFactorizationTool();
+      break;
+
+    case "expansion":
+      loadExpansionTool();
+      break;
+
+    case "trigonometry":
+      loadTrigonometryTool();
+      break;
+
+    case "calculus":
+      loadCalculusTool();
+      break;
+
+    case "statistics":
+      loadStatisticsTool();
+      break;
+
+    default:
+      area.innerHTML = `
+        <h3>${toolName.toUpperCase()} Tool</h3>
+        <p>Coming soon...</p>
+      `;
+      break;
+  }
+
+  recordUsage(toolName);
+}
+
+// =====================
+// AUTH BUTTONS
+// =====================
+function loadAuthUI() {
+  const user = getUser();
+  const auth = document.getElementById("auth-area");
+
+  if (user) {
+    auth.innerHTML = `<button class="btn login" onclick="logout()">Logout</button>`;
+  } else {
+    auth.innerHTML = `
+      <button class="btn login" onclick="window.location='login.html'">Login</button>
+      <button class="btn signup" onclick="window.location='signup.html'">Signup</button>
+    `;
+  }
+}
+
+// INIT
+window.onload = function() {
+  loadAuthUI();
+};
+</script>
+
+<!-- OCR LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
